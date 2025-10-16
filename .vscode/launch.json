@@ -1,0 +1,52 @@
+{
+	// Use IntelliSense to learn about possible attributes.
+	// Hover to view descriptions of existing attributes.
+	// For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "C/C++",
+			"type": "cppdbg",
+			"request": "launch",
+			"program": "${fileDirname}/${fileBasenameNoExtension}",
+			"args": [
+				"-lstdc++"
+			],
+			"stopAtEntry": false,
+			"cwd": "${workspaceFolder}",
+			"environment": [],
+			"externalConsole": false,
+			"MIMode": "gdb",
+			"preLaunchTask": "build",
+			"setupCommands": [
+				{
+					"description": "Enable pretty-printing for gdb",
+					"text": "-enable-pretty-printing",
+					"ignoreFailures": true
+				}
+			]
+		},
+		{
+			"name": "(gdb) Launch", //这个应该是F1中出现的名字
+			"preLaunchTask": "build", //在launch之前运行的任务名，这个名字一定要跟tasks.json中的任务名字大小写一致
+			"type": "cppdbg",
+			// 因为attach用来给正在执行的文件用的，比如网页中的组件，而launch是执行新文件
+			"request": "launch",
+			"program": "${fileDirname}/${fileBasenameNoExtension}.out", //需要运行的是当前打开文件的目录中，名字和当前文件相同，但扩展名为exe的程序
+			"args": [],
+			"stopAtEntry": false, // 选为true则会在打开控制台后停滞，暂时不执行程序
+			"cwd": "${workspaceFolder}", // 当前工作路径：当前文件所在的工作空间, "${fileDirname}"
+			"environment": [],
+			"externalConsole": true, // 是否使用外部控制台，选false的话，我的vscode会出现错误
+			"MIMode": "gdb",
+			"miDebuggerPath": "/usr/bin/gdb", // "c:/MinGW/bin/gdb.exe",
+			"setupCommands": [
+				{
+					"description": "Enable pretty-printing for gdb",
+					"text": "-enable-pretty-printing",
+					"ignoreFailures": true
+				}
+			]
+		}
+	]
+}
